@@ -42,20 +42,27 @@ async function initLenis(): Promise<void> {
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // Anchor links route through Lenis
-  document.addEventListener("click", (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
-    if (!a) return;
-    const url = new URL(a.href, location.href);
-    if (url.pathname === location.pathname && url.hash) {
-      const target = document.querySelector<HTMLElement>(url.hash);
-      if (target) {
-        e.preventDefault();
-        lenis.scrollTo(target, { offset: -80 });
-        history.pushState(null, "", url.hash);
+  // Anchor links route through Lenis. Capture phase: must run before the client
+  // router, which would jump to the target first and throw off Lenis' maths.
+  document.addEventListener(
+    "click",
+    (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      if (url.pathname === location.pathname && url.hash) {
+        const target = document.querySelector<HTMLElement>(url.hash);
+        if (target) {
+          e.preventDefault();
+          // Lenis already honours scroll-margin; only offset targets without one.
+          const hasMargin = parseFloat(getComputedStyle(target).scrollMarginTop) > 0;
+          lenis.scrollTo(target, { offset: hasMargin ? 0 : -80 });
+          history.pushState(null, "", url.hash);
+        }
       }
-    }
-  });
+    },
+    true,
+  );
 }
 
 /* ------------------------------------------------------------------ */

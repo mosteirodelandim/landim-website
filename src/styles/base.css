@@ -13,8 +13,16 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth in-page jumps, enabled by motion.ts on the first click. Landing on a
+   #section must be instant: ScrollTrigger.refresh() cuts a smooth scroll short
+   and strands the page in the wrong place. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-smooth-scroll] {
+    scroll-behavior: smooth;
+  }
 }
 
 html[data-motion="full"] {
@@ -120,9 +128,6 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::after {
     animation: none;
-  }
-  html {
-    scroll-behavior: auto;
   }
 }
 
