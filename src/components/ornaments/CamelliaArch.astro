@@ -1,0 +1,71 @@
+---
+/**
+ * Stone moulding and camellia sprigs around an arched photo. The viewBox is the
+ * photo's own 4:5 box, so the arch is a radius-200 semicircle centred on 200,200
+ * and the drawing spills outside it (by at most 22 units, inside the page gutter).
+ */
+import CamelliaBloom from "./CamelliaBloom.astro";
+import CamelliaLeaf from "./CamelliaLeaf.astro";
+---
+
+<svg class="camellia-arch" viewBox="0 0 400 500" fill="none" aria-hidden="true">
+  <!-- Moulding, imposts, keystone and sill -->
+  <g stroke="var(--clay)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-12 508V200A212 212 0 0 1 412 200V508"></path>
+    <path d="M-19 200H-3M-17 206H-5M403 200H419M405 206H417"></path>
+    <path d="M191 -4L187 -21H213L209 -4Z" fill="var(--bg)"></path>
+    <path d="M-20 508H420"></path>
+  </g>
+
+  <!-- Sprig growing from the foot of the arch -->
+  <g transform="translate(-12 506)">
+    <g class="arch-sprig">
+      <g stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M0 0C6 -40 2 -84 14 -128C17 -142 16 -156 12 -170"></path>
+        <path d="M0 0C26 -14 62 -22 104 -20"></path>
+        <path d="M9 -98C18 -108 28 -114 38 -118"></path>
+      </g>
+      <CamelliaLeaf x={12} y={-168} length={34} rotate={-104} />
+      <CamelliaLeaf x={14} y={-150} length={32} rotate={-40} />
+      <CamelliaLeaf x={12} y={-116} length={28} rotate={-128} />
+      <CamelliaLeaf x={36} y={-117} length={34} rotate={-14} />
+      <CamelliaLeaf x={5} y={-52} length={44} rotate={-22} />
+      <CamelliaLeaf x={60} y={-20} length={36} rotate={-58} />
+      <CamelliaLeaf x={102} y={-20} length={38} rotate={-8} />
+      <CamelliaBloom x={22} y={-108} r={21} rotate={14} />
+      <CamelliaBloom x={28} y={-34} r={32} rotate={-10} />
+      <CamelliaBloom x={86} y={-22} r={18} rotate={30} />
+    </g>
+  </g>
+
+  <!-- Smaller sprig springing from the right impost -->
+  <g transform="translate(412 200)">
+    <g class="arch-sprig">
+      <path
+        d="M0 0C-1 -26 -8 -52 -24 -78C-30 -88 -38 -97 -47 -104"
+        stroke="var(--olive)"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      ></path>
+      <CamelliaLeaf x={-46} y={-103} length={30} rotate={-142} />
+      <CamelliaLeaf x={-34} y={-92} length={28} rotate={-72} />
+      <CamelliaLeaf x={-7} y={-44} length={28} rotate={-140} />
+      <CamelliaLeaf x={-1} y={-18} length={26} rotate={-118} />
+      <CamelliaBloom x={-22} y={-74} r={18} rotate={8} />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .camellia-arch {
+    --petal-outer: color-mix(in oklab, var(--rose) 62%, var(--linen));
+    --petal-inner: var(--linen);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+  }
+</style>

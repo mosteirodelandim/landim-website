@@ -1,0 +1,58 @@
+---
+/**
+ * Line-art camellia, for use inside an <svg>. Two rings of notched petals
+ * around a crown of stamens, drawn at (x, y) with radius r.
+ */
+interface Props {
+  x: number;
+  y: number;
+  r: number;
+  rotate?: number;
+}
+
+const { x, y, r, rotate = 0 } = Astro.props;
+
+const n = (v: number) => Number(v.toFixed(2));
+
+/** Petal pointing up from the centre: broad, rounded, notched at the tip. */
+const petal = (len: number, w: number) =>
+  `M0 0C${n(-w * 0.7)} ${n(-len * 0.22)} ${n(-w * 1.25)} ${n(-len * 0.98)} ${n(-w * 0.3)} ${n(-len)}` +
+  `Q${n(-w * 0.08)} ${n(-len)} 0 ${n(-len * 0.92)}Q${n(w * 0.08)} ${n(-len)} ${n(w * 0.3)} ${n(-len)}` +
+  `C${n(w * 1.25)} ${n(-len * 0.98)} ${n(w * 0.7)} ${n(-len * 0.22)} 0 0Z`;
+
+const rings = [
+  { count: 6, len: r, w: r * 0.6, offset: 0 },
+  { count: 5, len: r * 0.68, w: r * 0.46, offset: 24 },
+];
+
+const stamens = Array.from({ length: 11 }, (_, i) => {
+  const a = (i / 11) * Math.PI * 2;
+  const len = r * (i % 2 ? 0.2 : 0.28);
+  return { x: n(Math.cos(a) * len), y: n(Math.sin(a) * len) };
+});
+---
+
+<g transform={`translate(${x} ${y}) rotate(${rotate})`} stroke-linejoin="round" stroke-linecap="round">
+  {
+    rings.map(({ count, len, w, offset }, ring) =>
+      Array.from({ length: count }, (_, i) => (
+        <path
+          d={petal(len, w)}
+          transform={`rotate(${n(offset + (360 / count) * i)})`}
+          fill={ring === 0 ? "var(--petal-outer)" : "var(--petal-inner)"}
+          stroke="var(--clay-deep)"
+          stroke-width="0.9"
+        />
+      )),
+    )
+  }
+  <circle r={n(r * 0.17)} fill="var(--petal-inner)"></circle>
+  {
+    stamens.map((s) => (
+      <>
+        <path d={`M0 0L${s.x} ${s.y}`} stroke="var(--gold-ink)" stroke-width="0.6" />
+        <circle cx={s.x} cy={s.y} r={n(Math.max(0.8, r * 0.042))} fill="var(--gold-ink)" />
+      </>
+    ))
+  }
+</g>

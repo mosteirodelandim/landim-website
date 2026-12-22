@@ -6,6 +6,9 @@ import SmartImage from "@/components/SmartImage.astro";
 import Marquee from "@/components/Marquee.astro";
 import CTABand from "@/components/CTABand.astro";
 import Lightbox from "@/components/Lightbox.astro";
+import CamelliaArch from "@/components/ornaments/CamelliaArch.astro";
+import FestoonGarland from "@/components/ornaments/FestoonGarland.astro";
+import ToastingFlutes from "@/components/ornaments/ToastingFlutes.astro";
 import { getContent, resolveLocale, localizePath } from "@/i18n";
 
 import banner from "@/assets/images/landing/banner.jpg";
@@ -123,7 +126,7 @@ const timeline = u.timeline;
       </div>
       <div class="manifesto-media">
         <div class="manifesto-arch" data-reveal="mask">
-          <div data-reveal="parallax" data-parallax="10" class="manifesto-parallax">
+          <div data-reveal="parallax" data-parallax="8" class="manifesto-parallax">
             <SmartImage
               src={manifestoImg}
               alt={u.manifesto.imageAlt}
@@ -133,37 +136,7 @@ const timeline = u.timeline;
             />
           </div>
         </div>
-        <!-- Celestial / mystical SVG ornament -->
-        <svg class="manifesto-ornament" viewBox="0 0 400 500" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <!-- Portal arch outline -->
-          <path class="orn-arch" d="M60 498 L60 230 Q60 100 200 100 Q340 100 340 230 L340 498" stroke="var(--clay)" stroke-width="0.8" opacity="0.18"/>
-          <!-- Crescent moon -->
-          <path class="orn-moon" d="M318 62 A34 34 0 1 1 290 35 A22 22 0 1 0 318 62 Z" stroke="var(--clay)" stroke-width="1.1" fill="none" opacity="0.55"/>
-          <!-- Outer dashed ring -->
-          <circle class="orn-ring" cx="200" cy="248" r="172" stroke="var(--clay)" stroke-width="0.6" stroke-dasharray="3 9" opacity="0.18"/>
-          <!-- Inner dashed ring -->
-          <circle class="orn-ring-inner" cx="200" cy="248" r="148" stroke="var(--sand)" stroke-width="0.5" stroke-dasharray="2 14" opacity="0.22"/>
-          <!-- 4-point star — top left -->
-          <path class="orn-star s1" d="M55 88 l3.5 -13 3.5 13 13 3.5 -13 3.5 -3.5 13 -3.5 -13 -13 -3.5Z" stroke="var(--clay)" stroke-width="0.8" opacity="0.55"/>
-          <!-- 4-point star — right mid -->
-          <path class="orn-star s2" d="M364 210 l2.8 -10.5 2.8 10.5 10.5 2.8 -10.5 2.8 -2.8 10.5 -2.8 -10.5 -10.5 -2.8Z" stroke="var(--clay)" stroke-width="0.8" opacity="0.45"/>
-          <!-- 4-point star — bottom left -->
-          <path class="orn-star s3" d="M28 370 l2.2 -8 2.2 8 8 2.2 -8 2.2 -2.2 8 -2.2 -8 -8 -2.2Z" stroke="var(--clay)" stroke-width="0.7" opacity="0.38"/>
-          <!-- Horizontal rule fragments -->
-          <line x1="110" y1="36" x2="170" y2="36" stroke="var(--clay)" stroke-width="0.7" opacity="0.3"/>
-          <line x1="232" y1="36" x2="280" y2="36" stroke="var(--clay)" stroke-width="0.7" opacity="0.3"/>
-          <!-- Dot cluster -->
-          <circle class="orn-dot d1" cx="38" cy="170" r="2" fill="var(--clay)" opacity="0.45"/>
-          <circle class="orn-dot d2" cx="376" cy="130" r="1.5" fill="var(--clay)" opacity="0.4"/>
-          <circle class="orn-dot d3" cx="22" cy="390" r="2" fill="var(--clay)" opacity="0.35"/>
-          <circle class="orn-dot d4" cx="388" cy="360" r="1.5" fill="var(--clay)" opacity="0.35"/>
-          <circle class="orn-dot d5" cx="200" cy="74" r="1.5" fill="var(--clay)" opacity="0.4"/>
-          <!-- Cross marks -->
-          <path class="orn-cross c1" d="M376 440 v-9 M371.5 435.5 h9" stroke="var(--clay)" stroke-width="0.8" opacity="0.35"/>
-          <path class="orn-cross c2" d="M18 50 v-9 M13.5 45.5 h9" stroke="var(--clay)" stroke-width="0.8" opacity="0.3"/>
-          <!-- Base horizontal rule -->
-          <line x1="80" y1="496" x2="320" y2="496" stroke="var(--clay)" stroke-width="0.7" opacity="0.2"/>
-        </svg>
+        <CamelliaArch />
       </div>
     </div>
   </section>
@@ -224,36 +197,7 @@ const timeline = u.timeline;
 
   <!-- ============ EVENTS FEATURE ============ -->
   <section class="feature" aria-labelledby="feature-title">
-    <svg
-      class="feature-ornament"
-      viewBox="0 0 200 200"
-      fill="none"
-      aria-hidden="true"
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <circle class="fo-ring" cx="100" cy="100" r="78" stroke="currentColor" stroke-width="0.6" />
-      <circle
-        class="fo-ring-inner"
-        cx="100"
-        cy="100"
-        r="52"
-        stroke="currentColor"
-        stroke-width="0.5"
-        stroke-dasharray="2 6"
-      />
-      <g transform="translate(58 70)"><g class="fo-flute fo-flute-a">
-        <path d="M0 0 L7 0 L5.2 13 Q4 16 3.5 22 L3.5 34 M0.6 34 L6.4 34" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
-      </g></g>
-      <g transform="translate(132 64)"><g class="fo-flute fo-flute-b">
-        <path d="M0 0 L7 0 L5.2 13 Q4 16 3.5 22 L3.5 34 M0.6 34 L6.4 34" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
-      </g></g>
-      <g transform="translate(40 44)"><path class="fo-spark fo-spark-a" d="M0 -7 L1.6 -1.6 L7 0 L1.6 1.6 L0 7 L-1.6 1.6 L-7 0 L-1.6 -1.6 Z" fill="currentColor" /></g>
-      <g transform="translate(160 120)"><path class="fo-spark fo-spark-b" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2 Z" fill="currentColor" /></g>
-      <g transform="translate(96 36)"><path class="fo-spark fo-spark-c" d="M0 -4 L1 -1 L4 0 L1 1 L0 4 L-1 1 L-4 0 L-1 -1 Z" fill="currentColor" /></g>
-      <g transform="translate(150 156)"><circle class="fo-dot fo-dot-a" cx="0" cy="0" r="2" fill="currentColor" /></g>
-      <g transform="translate(44 150)"><circle class="fo-dot fo-dot-b" cx="0" cy="0" r="1.5" fill="currentColor" /></g>
-      <g transform="translate(112 168)"><circle class="fo-dot fo-dot-c" cx="0" cy="0" r="2.4" fill="currentColor" /></g>
-    </svg>
+    <FestoonGarland />
     <div class="container feature-grid">
       <div class="feature-media-a" data-reveal="mask">
         <SmartImage
@@ -282,6 +226,7 @@ const timeline = u.timeline;
           aspect="5 / 4"
         />
       </div>
+      <ToastingFlutes class="feature-flutes" />
       <div class="feature-text">
         <p class="label" data-reveal="fade-up">{t.landing.events.title}</p>
         <h2 class="feature-title" id="feature-title" data-reveal="words">
@@ -610,26 +555,26 @@ const timeline = u.timeline;
   }
 
   .manifesto-arch {
+    position: relative;
+    aspect-ratio: 4 / 5;
     border-radius: var(--radius-arch);
     overflow: hidden;
   }
 
   .manifesto-parallax {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The layer slides ±8% (data-parallax) of its own height, i.e. ±9.6% of the
+     arch at 120% tall. It must overhang by more than that or the arch shows. */
+  html[data-motion="full"] .manifesto-parallax {
+    inset: -10% 0;
     will-change: transform;
   }
 
   .manifesto-arch :global(.smart-image) {
     height: 100%;
-  }
-
-  .manifesto-ornament {
-    position: absolute;
-    inset: -8% -12%;
-    width: 124%;
-    height: auto;
-    pointer-events: none;
-    overflow: visible;
-    z-index: 2;
   }
 
   .manifesto-caption {
@@ -765,20 +710,6 @@ const timeline = u.timeline;
     overflow: clip;
   }
 
-  .feature-ornament {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(42rem, 70vw);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    color: var(--clay-deep);
-    opacity: 0.16;
-    pointer-events: none;
-    overflow: visible;
-    z-index: 0;
-  }
-
   .feature-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -810,6 +741,15 @@ const timeline = u.timeline;
     grid-row: 2;
     width: 86%;
     margin-top: calc(-1 * var(--space-md));
+  }
+
+  /* Fills the gap between the lower photo and the text */
+  .feature-grid :global(.feature-flutes) {
+    grid-column: 5 / 8;
+    grid-row: 2;
+    align-self: end;
+    justify-self: center;
+    width: min(100%, 15rem);
   }
 
   .feature-text {
@@ -1097,7 +1037,8 @@ const timeline = u.timeline;
       align-items: stretch;
     }
 
-    .feature-media-b {
+    .feature-media-b,
+    .feature-grid :global(.feature-flutes) {
       display: none;
     }
 
