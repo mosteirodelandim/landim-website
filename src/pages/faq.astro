@@ -60,7 +60,7 @@ const faqJsonLd = {
 };
 ---
 
-<BaseLayout title={c.ui.pageTitle} description={c.subHeading} footerContacts={false}>
+<BaseLayout title={c.ui.pageTitle} description={c.subHeading} compactFooter>
   <PageHero
     title={c.heading}
     subtitle={c.subHeading}
@@ -81,7 +81,7 @@ const faqJsonLd = {
   <section class="section section--alt" id="contact">
     <!-- #location: previous anchor of this section, kept for links already shared -->
     <div class="container contact-inner" id="location">
-      <SectionHeading index="02" label={t.ui.contacts} title={t.ui.contactCta} />
+      <SectionHeading title={t.ui.contactCta} />
       <dl class="contact-grid" data-reveal="stagger-children">
         <div>
           <dt class="label">{c.ui.email}</dt>

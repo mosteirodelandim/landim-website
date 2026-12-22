@@ -4,11 +4,11 @@ import { config } from "@/config";
 import { getContent, resolveLocale } from "@/i18n";
 
 interface Props {
-  /** Show the contacts column (default) */
-  contacts?: boolean;
+  /** Shorter footer without the contacts column */
+  compact?: boolean;
 }
 
-const { contacts = true } = Astro.props;
+const { compact = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = getContent(locale);
 const navLinks = getNavLinks(locale);
@@ -25,7 +25,7 @@ const socialIcons: Record<string, string> = {
 };
 ---
 
-<footer class="site-footer theme-dark">
+<footer class:list={["site-footer", "theme-dark", { "site-footer--compact": compact }]}>
   <div class="container footer-inner">
     <div class="footer-top">
       <p class="footer-logotype">
@@ -34,7 +34,7 @@ const socialIcons: Record<string, string> = {
       <p class="footer-tagline">{t.landing.subHeading}<span class="serif-italic">{t.ui.tagline}</span></p>
     </div>
 
-    <div class:list={["footer-grid", { "footer-grid--two": !contacts }]}>
+    <div class="footer-grid">
       <nav class="footer-col" aria-label={t.ui.footerNavLabel}>
         <p class="label">{t.ui.explore}</p>
         <ul>
@@ -49,7 +49,7 @@ const socialIcons: Record<string, string> = {
       </nav>
 
       {
-        contacts && (
+        !compact && (
           <div class="footer-col">
             <p class="label">{t.ui.contacts}</p>
             <ul>
@@ -125,10 +125,6 @@ const socialIcons: Record<string, string> = {
     border-top: 1px solid var(--hairline-dark);
   }
 
-  .footer-grid--two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .footer-col .label {
     color: var(--rose);
     margin-bottom: 1rem;
@@ -194,6 +190,58 @@ const socialIcons: Record<string, string> = {
 
   @media (max-width: 48rem) {
     .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+  }
+
+  /* Compact: same links, laid out in rows instead of tall columns */
+  .site-footer--compact {
+    padding: var(--space-md) 0 var(--space-sm);
+  }
+
+  .site-footer--compact .footer-inner {
+    gap: var(--space-sm);
+  }
+
+  .site-footer--compact .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--space-md);
+  }
+
+  .site-footer--compact .footer-logotype {
+    font-size: var(--text-lg);
+  }
+
+  .site-footer--compact .footer-tagline {
+    margin-top: 0;
+    font-size: var(--text-base);
+  }
+
+  .site-footer--compact .footer-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: var(--space-sm);
+  }
+
+  .site-footer--compact .footer-col .label {
+    margin-bottom: 0.6rem;
+  }
+
+  .site-footer--compact .footer-col ul {
+    flex-flow: row wrap;
+    gap: 0.6rem 1.6rem;
+  }
+
+  /* Same row height for text and icon links, so both lists line up */
+  .site-footer--compact .footer-col li {
+    display: flex;
+  }
+
+  @media (max-width: 64rem) {
+    .site-footer--compact .footer-grid {
       grid-template-columns: 1fr;
       gap: var(--space-sm);
     }
