@@ -1,0 +1,22 @@
+# Response headers, applied by Netlify. Astro copies this file into dist/, so it
+# ships with every deploy. The deploy workflow uploads only dist/, so headers set
+# in netlify.toml would never be applied.
+#
+# Order matters: when several rules match a path and set the same header, the
+# last one wins. Keep /* first.
+
+# All responses: security headers, and revalidate before using (catches HTML
+# pages served as clean URLs)
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: public, no-cache
+
+# Hashed assets: safe to cache forever, since Astro content-hashes the filenames
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
