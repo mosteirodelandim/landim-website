@@ -1,0 +1,63 @@
+---
+/** Two champagne flutes meeting in a toast above a camellia. */
+import CamelliaBloom from "./CamelliaBloom.astro";
+import CamelliaLeaf from "./CamelliaLeaf.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+// Each flute is drawn upright from the centre of its foot, then leaned inwards.
+const flutes = [
+  { x: 54.4, lean: 13 },
+  { x: 145.6, lean: -13 },
+];
+---
+
+<svg class:list={["flutes", className]} viewBox="0 0 200 180" fill="none" aria-hidden="true">
+  {
+    flutes.map(({ x, lean }) => (
+      <g transform={`translate(${x} 168) rotate(${lean})`}>
+        <g class="flute" data-lean={lean} stroke="var(--clay-deep)" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M-14.4 -124C-14.6 -100 -11 -82 0 -72C11 -82 14.6 -100 14.4 -124Z"
+            fill="var(--flute-wine)"
+            stroke="none"
+          />
+          <ellipse cx="0" cy="-124" rx="14.4" ry="2.6" fill="var(--linen)" stroke-width="0.7" />
+          <path d="M-13 -146C-15.6 -112 -13 -82 0 -70C13 -82 15.6 -112 13 -146" stroke-width="1.3" />
+          <ellipse cx="0" cy="-146" rx="13" ry="2.8" stroke-width="1.1" />
+          <path d="M0 -70V-8" stroke-width="1.5" />
+          <ellipse cx="0" cy="0" rx="18" ry="3.4" fill="var(--bg-alt)" stroke-width="1.1" />
+          <path d="M-7 -0.4C-2.4 -1.6 -0.9 -4 0 -9C0.9 -4 2.4 -1.6 7 -0.4" stroke-width="1" />
+          <g stroke-width="0.7">
+            <circle cx="-2" cy="-86" r="1.1" />
+            <circle cx="3" cy="-95" r="1.4" />
+            <circle cx="-4" cy="-103" r="1.2" />
+            <circle cx="1.5" cy="-111" r="1.6" />
+            <circle cx="6" cy="-117" r="1.1" />
+          </g>
+        </g>
+      </g>
+    ))
+  }
+  <path d="M78 151H122" stroke="var(--olive)" stroke-width="1.5" stroke-linecap="round"></path>
+  <CamelliaLeaf x={76} y={151} length={34} rotate={-158} />
+  <CamelliaLeaf x={124} y={151} length={34} rotate={-22} />
+  <CamelliaLeaf x={84} y={151} length={30} rotate={-216} />
+  <CamelliaLeaf x={116} y={151} length={30} rotate={36} />
+  <CamelliaBloom x={100} y={146} r={21} rotate={8} />
+</svg>
+
+<style>
+  .flutes {
+    --petal-outer: color-mix(in oklab, var(--rose) 62%, var(--linen));
+    --petal-inner: var(--linen);
+    --flute-wine: color-mix(in oklab, var(--gold) 34%, var(--linen));
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+  }
+</style>

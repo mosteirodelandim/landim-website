@@ -207,110 +207,68 @@ function initSpacesPreview(): void {
 }
 
 /* ------------------------------------------------------------------ */
-/* Manifesto section — celestial ornament, scroll-driven parallax      */
+/* Manifesto — camellia sprigs sway from the base of their stems       */
 /* ------------------------------------------------------------------ */
 
-function initManifestoOrnament(): void {
-  const ornament = document.querySelector<SVGElement>(".manifesto-ornament");
-  if (!ornament || tier() === "min") return;
-
-  ctx ??= gsap.context(() => {});
-  ctx.add(() => {
-    // Whole ornament drifts + rotates as the section passes through the viewport.
+/**
+ * Gentle endless swing around each element's own origin (its anchor point in
+ * the drawing), so nothing comes loose. Paused while `trigger` is off screen.
+ */
+function sway(targets: string, trigger: string, degrees: number, duration: number): void {
+  gsap.utils.toArray<SVGElement>(targets).forEach((el, i) => {
+    const side = i % 2 ? -1 : 1;
     gsap.fromTo(
-      ornament,
-      { yPercent: 9, rotation: -3 },
+      el,
+      { rotation: -degrees * side, svgOrigin: "0 0" },
       {
-        yPercent: -9,
-        rotation: 3,
-        ease: "none",
-        transformOrigin: "50% 50%",
-        scrollTrigger: {
-          trigger: ".manifesto",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.2,
-        },
+        rotation: degrees * side,
+        svgOrigin: "0 0",
+        duration: duration * (1 + (i % 3) * 0.18),
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+        scrollTrigger: { trigger, toggleActions: "play pause resume pause" },
       },
     );
-
-    // Per-element gentle, continuous float (independent of scroll) — adds life.
-    const float = (
-      sel: string,
-      ampY: number,
-      ampR: number,
-      dur: number,
-    ): void => {
-      ornament.querySelectorAll<SVGElement>(sel).forEach((el, i) => {
-        gsap.to(el, {
-          yPercent: ampY,
-          rotation: ampR,
-          duration: dur,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-          delay: i * 0.4,
-          transformOrigin: "50% 50%",
-        });
-      });
-    };
-
-    float(".orn-moon", -7, 6, 6.5);
-    float(".orn-ring", 4, -5, 9);
-    float(".orn-ring-inner", -5, 6, 7.5);
-    float(".orn-star", -9, 0, 5);
-    float(".orn-dot", -6, 0, 4.2);
   });
 }
 
+function initManifestoOrnament(): void {
+  if (tier() === "min") return;
+
+  ctx ??= gsap.context(() => {});
+  ctx.add(() => sway(".arch-sprig", ".manifesto-media", 1.1, 4.5));
+}
+
 /* ------------------------------------------------------------------ */
-/* Events feature — floating ornament + media, all scroll-driven       */
+/* Events feature — garland, toast + scroll-driven media               */
 /* ------------------------------------------------------------------ */
 
-function initFeatureOrnament(): void {
-  const ornament = document.querySelector<SVGElement>(".feature-ornament");
+function initFeature(): void {
   const section = document.querySelector<HTMLElement>(".feature");
   if (!section || tier() === "min") return;
 
   ctx ??= gsap.context(() => {});
   ctx.add(() => {
+    sway(".festoon-bulb", ".festoon", 5, 2.4);
+
+    // The flutes tip together once, as they come into view.
+    gsap.utils.toArray<SVGElement>(".flute").forEach((el) => {
+      gsap.from(el, {
+        rotation: -0.7 * Number(el.dataset.lean),
+        svgOrigin: "0 0",
+        duration: 1.4,
+        ease: "back.out(1.6)",
+        scrollTrigger: { trigger: ".feature-flutes", start: "top 80%", once: true },
+      });
+    });
+
     const st = (scrub: number) => ({
       trigger: ".feature",
       start: "top bottom",
       end: "bottom top",
       scrub,
     });
-
-    if (ornament) {
-      // Whole ornament drifts + rotates with scroll.
-      gsap.fromTo(
-        ornament,
-        { yPercent: 8, rotation: 5 },
-        { yPercent: -10, rotation: -5, ease: "none", transformOrigin: "50% 50%", scrollTrigger: st(1.4) },
-      );
-
-      const layer = (sel: string, fromY: number, toY: number, fromR = 0, toR = 0, scrub = 1.4): void => {
-        ornament.querySelectorAll<SVGElement>(sel).forEach((el, i) => {
-          gsap.fromTo(
-            el,
-            { yPercent: fromY, rotation: fromR },
-            {
-              yPercent: toY - i * 10,
-              rotation: toR,
-              ease: "none",
-              transformOrigin: "50% 50%",
-              scrollTrigger: st(scrub + i * 0.35),
-            },
-          );
-        });
-      };
-
-      layer(".fo-ring", -20, 26, 14, -16, 2);
-      layer(".fo-ring-inner", 22, -28, -16, 20, 2.2);
-      layer(".fo-flute", 30, -46, -6, 8, 1.6);
-      layer(".fo-spark", 46, -70, -20, 24, 1.1);
-      layer(".fo-dot", 26, -40, 0, 0, 1);
-    }
 
     // Feature images float at different scroll rates (parallax depth).
     const media = [
@@ -481,7 +439,7 @@ export async function initLanding(): Promise<void> {
   startWordCycle();
   initSpacesPreview();
   initManifestoOrnament();
-  initFeatureOrnament();
+  initFeature();
   initMomentos();
   initMarqueeSkew();
   initTimeline();

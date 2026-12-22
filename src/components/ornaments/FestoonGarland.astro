@@ -1,0 +1,58 @@
+---
+/**
+ * String of garden lights hung across the top edge of a section. The drawing is
+ * wider than any screen and cropped from the centre, so bulbs keep their size.
+ */
+const n = (v: number) => Number(v.toFixed(2));
+
+const SPAN = 400;
+const BULBS = 7;
+const swags = [54, 46, 58, 50, 56, 46, 54].map((sag, i) => {
+  const x = i * SPAN - 200;
+  return {
+    wire: `M${x} 0Q${x + SPAN / 2} ${sag * 2} ${x + SPAN} 0`,
+    bulbs: Array.from({ length: BULBS }, (_, b) => {
+      const t = (b + 1) / (BULBS + 1);
+      return { x: n(x + SPAN * t), y: n(4 * sag * t * (1 - t)) };
+    }),
+  };
+});
+---
+
+<svg class="festoon" viewBox="0 0 2400 100" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
+  {
+    swags.map(({ wire, bulbs }) => (
+      <>
+        <path d={wire} stroke="var(--olive)" stroke-width="1.3" />
+        {bulbs.map(({ x, y }) => (
+          <g transform={`translate(${x} ${y})`}>
+            <g class="festoon-bulb">
+              <path d="M0 0V5" stroke="var(--olive)" stroke-width="1.2" />
+              <path d="M-3 5H3L3.6 11H-3.6Z" fill="var(--olive)" />
+              <path
+                d="M-3.4 11C-4 15 -7.4 17 -7.4 22A7.4 7.4 0 0 0 7.4 22C7.4 17 4 15 3.4 11Z"
+                fill="var(--festoon-glow)"
+                stroke="var(--gold-ink)"
+                stroke-width="1"
+              />
+              <path d="M-2 12L-2.6 20L0 17.5L2.6 20L2 12" stroke="var(--gold-ink)" stroke-width="0.7" />
+            </g>
+          </g>
+        ))}
+      </>
+    ))
+  }
+</svg>
+
+<style>
+  .festoon {
+    --festoon-glow: color-mix(in oklab, var(--gold) 38%, var(--linen));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Stays inside the section's top padding */
+    height: calc(var(--space-xl) * 0.72);
+    pointer-events: none;
+  }
+</style>
