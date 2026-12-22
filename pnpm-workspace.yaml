@@ -10,3 +10,9 @@ packageExtensions:
   "@astrojs/astro2tsx":
     dependencies:
       "@emnapi/runtime": "1.11.3"
+
+# svgo (via astro) and css-select ask for css-what ^7, but the fixes for
+# GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff exist only in
+# 8.1.0. Remove this once svgo depends on css-what 8.1.0 or later.
+overrides:
+  "css-what@<8.1.0": "^8.1.0"
