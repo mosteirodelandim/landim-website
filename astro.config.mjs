@@ -7,6 +7,11 @@ export default defineConfig({
   site: "https://www.mosteirodelandim.com",
   trailingSlash: "never",
   integrations: [sitemap()],
+  // Short links for sharing (Instagram stories, print)
+  redirects: {
+    "/contactos": "/faq#contact",
+    "/contact": "/en/faq#contact",
+  },
   i18n: {
     locales: ["pt", "en"],
     defaultLocale: "pt",

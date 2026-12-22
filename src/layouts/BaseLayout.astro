@@ -24,6 +24,8 @@ interface Props {
   /** Header tone while at top of page (over hero imagery = light) */
   headerTone?: "light" | "dark";
   noIndex?: boolean;
+  /** Set to false on pages that already show the contacts in their content */
+  footerContacts?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   description = config.siteDescription,
   headerTone = "light",
   noIndex = false,
+  footerContacts = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, config.siteUrl).href;
@@ -155,7 +158,7 @@ const jsonLd = {
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer contacts={footerContacts} />
     <div id="page-curtain" aria-hidden="true" transition:persist="page-curtain">
       <Image class="curtain-mark" src={logoOneline} alt="" widths={[160, 280, 400]} sizes="200px" />
     </div>

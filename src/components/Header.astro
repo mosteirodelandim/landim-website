@@ -219,3 +219,16 @@ const enHref = localizePath(logicalPath, "en");
     }
   }
 </style>
+
+<script>
+  // Keep the current #section when switching language (both locales share ids).
+  // Capture phase: runs before the client router reads the link's href.
+  document.addEventListener(
+    "click",
+    (e) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>("a.lang-link");
+      if (link) link.hash = location.hash;
+    },
+    true,
+  );
+</script>

@@ -43,7 +43,9 @@
       "heroAlt": "Pormenor do Mosteiro de Landim",
       "sectionLabel": "Dúvidas comuns",
       "sectionTitle": "Perguntas frequentes",
-      "locationEyebrow": "Onde estamos",
+      "email": "E-mail",
+      "phone": "Telemóvel",
+      "address": "Morada",
       "transit": "A 30 minutos do Porto · 20 minutos do aeroporto",
       "directions": "Direções"
     }

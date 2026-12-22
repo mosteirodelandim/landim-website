@@ -9,7 +9,8 @@ import { config } from "@/config";
 import banner from "@/assets/images/faq/banner.jpg";
 
 const locale = resolveLocale(Astro.currentLocale);
-const c = getContent(locale).faq;
+const t = getContent(locale);
+const c = t.faq;
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -29,7 +30,7 @@ const faqItems = [
   },
   {
     question: c.travel.title,
-    html: `<p>${esc(c.travel.description)}<a href="#location">${esc(c.travel.hyperlink)}</a>${esc(c.travel.description2)}</p>`,
+    html: `<p>${esc(c.travel.description)}<a href="#contact">${esc(c.travel.hyperlink)}</a>${esc(c.travel.description2)}</p>`,
   },
   {
     question: c.per_weekend.title,
@@ -59,7 +60,7 @@ const faqJsonLd = {
 };
 ---
 
-<BaseLayout title={c.ui.pageTitle} description={c.subHeading}>
+<BaseLayout title={c.ui.pageTitle} description={c.subHeading} footerContacts={false}>
   <PageHero
     title={c.heading}
     subtitle={c.subHeading}
@@ -76,35 +77,54 @@ const faqJsonLd = {
     </div>
   </section>
 
-  <!-- ============ LOCALIZAÇÃO ============ -->
-  <section class="section section--alt" id="location">
-    <div class="container">
-      <div class="location-grid">
-        <div class="location-address" data-reveal="fade-up">
-          <p class="label location-eyebrow">
-            <span class="location-eyebrow-index">02</span> {c.ui.locationEyebrow}
-          </p>
-          <p class="location-line serif-italic">{config.address}</p>
-          <p class="location-transit label">
-            {c.ui.transit}
-          </p>
+  <!-- ============ CONTACTOS ============ -->
+  <section class="section section--alt" id="contact">
+    <!-- #location: previous anchor of this section, kept for links already shared -->
+    <div class="container contact-inner" id="location">
+      <SectionHeading index="02" label={t.ui.contacts} title={t.ui.contactCta} />
+      <dl class="contact-grid" data-reveal="stagger-children">
+        <div>
+          <dt class="label">{c.ui.email}</dt>
+          <dd>
+            <a class="contact-value serif-italic" href={`mailto:${config.emailContact}`}>
+              {config.emailContact}
+            </a>
+          </dd>
         </div>
 
-        <div class="location-actions" data-reveal="stagger-children">
-          <p class="label">{c.ui.directions}</p>
-          <a
-            class="btn btn--solid"
-            href={config.directionsGoogleMaps}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google Maps
-          </a>
-          <a class="btn" href={config.directionsWaze} target="_blank" rel="noopener noreferrer">
-            Waze
-          </a>
+        <div>
+          <dt class="label">{c.ui.phone}</dt>
+          <dd>
+            <a
+              class="contact-value serif-italic"
+              href={`tel:${config.phoneContact.replace(/\s/g, "")}`}
+            >
+              {config.phoneContact}
+            </a>
+          </dd>
         </div>
-      </div>
+
+        <div>
+          <dt class="label">{c.ui.address}</dt>
+          <dd>
+            <p class="contact-value serif-italic">{config.address}</p>
+            <p class="contact-transit">{c.ui.transit}</p>
+            <div class="contact-directions" role="group" aria-label={c.ui.directions}>
+              <a
+                class="btn btn--solid"
+                href={config.directionsGoogleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Maps
+              </a>
+              <a class="btn" href={config.directionsWaze} target="_blank" rel="noopener noreferrer">
+                Waze
+              </a>
+            </div>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -121,53 +141,54 @@ const faqJsonLd = {
     border-block: 1px solid var(--hairline);
   }
 
-  .location-grid {
+  /* Breathing room below the fixed header when landing on the section */
+  #contact {
+    scroll-margin-top: 1rem;
+  }
+
+  /* Land #location at the same spot as #contact */
+  .contact-inner {
+    scroll-margin-top: calc(var(--space-xl) + 1rem);
+  }
+
+  .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-md);
-    align-items: center;
   }
 
-  .location-eyebrow {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.9rem;
+  .contact-grid dt {
     color: var(--clay-deep);
-    margin-bottom: var(--space-sm);
   }
 
-  .location-eyebrow-index {
-    color: var(--gold-ink);
-  }
-
-  .location-line {
-    font-size: var(--text-lg);
+  .contact-value {
+    display: inline-block;
+    padding-block: 0.6rem; /* ~44px tap target */
+    font-size: var(--text-md);
+    line-height: 1.35;
     color: var(--clay-deep);
-    line-height: 1.3;
   }
 
-  .location-transit {
-    margin-top: 0.6rem;
+  a.contact-value:hover {
+    color: var(--fg);
+  }
+
+  .contact-transit {
+    font-size: var(--text-sm);
     color: var(--fg-soft);
-    letter-spacing: 0.14em;
   }
 
-  .location-actions {
+  .contact-directions {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-xs);
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-top: var(--space-xs);
   }
 
-  .location-actions .label {
-    color: var(--clay-deep);
-    margin-bottom: 0.3rem;
-  }
-
-  @media (max-width: 48rem) {
-    .location-grid {
+  @media (max-width: 64rem) {
+    .contact-grid {
       grid-template-columns: 1fr;
-      align-items: start;
+      gap: var(--space-xs);
     }
   }
 </style>

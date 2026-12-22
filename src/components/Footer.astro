@@ -3,6 +3,12 @@ import { getNavLinks } from "@/data/nav";
 import { config } from "@/config";
 import { getContent, resolveLocale } from "@/i18n";
 
+interface Props {
+  /** Show the contacts column (default) */
+  contacts?: boolean;
+}
+
+const { contacts = true } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = getContent(locale);
 const navLinks = getNavLinks(locale);
@@ -28,7 +34,7 @@ const socialIcons: Record<string, string> = {
       <p class="footer-tagline">{t.landing.subHeading}<span class="serif-italic">{t.ui.tagline}</span></p>
     </div>
 
-    <div class="footer-grid">
+    <div class:list={["footer-grid", { "footer-grid--two": !contacts }]}>
       <nav class="footer-col" aria-label={t.ui.footerNavLabel}>
         <p class="label">{t.ui.explore}</p>
         <ul>
@@ -42,16 +48,20 @@ const socialIcons: Record<string, string> = {
         </ul>
       </nav>
 
-      <div class="footer-col">
-        <p class="label">{t.ui.contacts}</p>
-        <ul>
-          <li><a href={`mailto:${config.emailContact}`}>{config.emailContact}</a></li>
-          <li>
-            <a href={`tel:${config.phoneContact.replace(/\s/g, "")}`}>{config.phoneContact}</a>
-          </li>
-          <li class="footer-address">{config.address}</li>
-        </ul>
-      </div>
+      {
+        contacts && (
+          <div class="footer-col">
+            <p class="label">{t.ui.contacts}</p>
+            <ul>
+              <li><a href={`mailto:${config.emailContact}`}>{config.emailContact}</a></li>
+              <li>
+                <a href={`tel:${config.phoneContact.replace(/\s/g, "")}`}>{config.phoneContact}</a>
+              </li>
+              <li class="footer-address">{config.address}</li>
+            </ul>
+          </div>
+        )
+      }
 
       <div class="footer-col">
         <p class="label">{t.ui.follow}</p>
@@ -113,6 +123,10 @@ const socialIcons: Record<string, string> = {
     gap: var(--space-md);
     padding-top: var(--space-md);
     border-top: 1px solid var(--hairline-dark);
+  }
+
+  .footer-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-col .label {
