@@ -3,6 +3,12 @@ import { getNavLinks } from "@/data/nav";
 import { config } from "@/config";
 import { getContent, resolveLocale } from "@/i18n";
 
+interface Props {
+  /** Shorter footer without the contacts column */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = getContent(locale);
 const navLinks = getNavLinks(locale);
@@ -19,7 +25,7 @@ const socialIcons: Record<string, string> = {
 };
 ---
 
-<footer class="site-footer theme-dark">
+<footer class:list={["site-footer", "theme-dark", { "site-footer--compact": compact }]}>
   <div class="container footer-inner">
     <div class="footer-top">
       <p class="footer-logotype">
@@ -42,16 +48,20 @@ const socialIcons: Record<string, string> = {
         </ul>
       </nav>
 
-      <div class="footer-col">
-        <p class="label">{t.ui.contacts}</p>
-        <ul>
-          <li><a href={`mailto:${config.emailContact}`}>{config.emailContact}</a></li>
-          <li>
-            <a href={`tel:${config.phoneContact.replace(/\s/g, "")}`}>{config.phoneContact}</a>
-          </li>
-          <li class="footer-address">{config.address}</li>
-        </ul>
-      </div>
+      {
+        !compact && (
+          <div class="footer-col">
+            <p class="label">{t.ui.contacts}</p>
+            <ul>
+              <li><a href={`mailto:${config.emailContact}`}>{config.emailContact}</a></li>
+              <li>
+                <a href={`tel:${config.phoneContact.replace(/\s/g, "")}`}>{config.phoneContact}</a>
+              </li>
+              <li class="footer-address">{config.address}</li>
+            </ul>
+          </div>
+        )
+      }
 
       <div class="footer-col">
         <p class="label">{t.ui.follow}</p>
@@ -180,6 +190,58 @@ const socialIcons: Record<string, string> = {
 
   @media (max-width: 48rem) {
     .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+  }
+
+  /* Compact: same links, laid out in rows instead of tall columns */
+  .site-footer--compact {
+    padding: var(--space-md) 0 var(--space-sm);
+  }
+
+  .site-footer--compact .footer-inner {
+    gap: var(--space-sm);
+  }
+
+  .site-footer--compact .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--space-md);
+  }
+
+  .site-footer--compact .footer-logotype {
+    font-size: var(--text-lg);
+  }
+
+  .site-footer--compact .footer-tagline {
+    margin-top: 0;
+    font-size: var(--text-base);
+  }
+
+  .site-footer--compact .footer-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: var(--space-sm);
+  }
+
+  .site-footer--compact .footer-col .label {
+    margin-bottom: 0.6rem;
+  }
+
+  .site-footer--compact .footer-col ul {
+    flex-flow: row wrap;
+    gap: 0.6rem 1.6rem;
+  }
+
+  /* Same row height for text and icon links, so both lists line up */
+  .site-footer--compact .footer-col li {
+    display: flex;
+  }
+
+  @media (max-width: 64rem) {
+    .site-footer--compact .footer-grid {
       grid-template-columns: 1fr;
       gap: var(--space-sm);
     }

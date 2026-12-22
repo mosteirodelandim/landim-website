@@ -24,6 +24,17 @@ function initHeaderState(): void {
 initHeaderState();
 document.addEventListener("astro:page-load", initHeaderState);
 
+/* Smooth in-page jumps are only needed after a click, never while a page is still
+   landing on its #section (see base.css). The client router drops the attribute
+   on every swap, so landings after a navigation are instant too. */
+document.addEventListener(
+  "click",
+  () => {
+    document.documentElement.dataset.smoothScroll = "";
+  },
+  true,
+);
+
 if (tier !== "min") {
   import("./motion-core");
 } else {

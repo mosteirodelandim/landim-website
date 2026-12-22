@@ -41,9 +41,10 @@
       "pageTitle": "FAQ & Contacts",
       "heroLabel": "Questions & answers",
       "heroAlt": "A detail of Mosteiro de Landim",
-      "sectionLabel": "Common questions",
       "sectionTitle": "Frequently asked questions",
-      "locationEyebrow": "Where we are",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
       "transit": "30 minutes from Porto · 20 minutes from the airport",
       "directions": "Directions"
     }

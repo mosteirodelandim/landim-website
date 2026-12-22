@@ -21,7 +21,7 @@ export function getNavLinks(locale: string | undefined): NavLink[] {
 
 export function getContactLink(locale: string | undefined): NavLink {
   const t = getContent(locale);
-  return { href: localizePath("/faq#location", locale), label: t.sidebar.contact };
+  return { href: localizePath("/faq#contact", locale), label: t.sidebar.contact };
 }
 
 export function getHistoryAnchors(locale: string | undefined): NavLink[] {
