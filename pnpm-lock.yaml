@@ -17,8 +17,8 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@fontsource-variable/fraunces':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.3
+        version: 6.0.3
       '@fontsource-variable/karla':
         specifier: ^6.0.0
         version: 6.0.0
@@ -534,8 +534,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/fraunces@5.3.2':
-    resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
+  '@fontsource-variable/fraunces@6.0.3':
+    resolution: {integrity: sha512-7FDBqTuk3bvI0sSIMpTalWKRHuJQNdjKIdb7Sxq4lbS6CFOnNm85P/Mr+7ly+GRq3EpNZmXo2+uyf+wcf/SNew==}
 
   '@fontsource-variable/karla@6.0.0':
     resolution: {integrity: sha512-+hJBmtY+ZUENIyzf0/F6FKSi/qSA5zKV6f1IN+T63RFPpdv4bQsg5u60RTnJdp2gFJb2RsRLV5HU6NUcACfKyw==}
@@ -2459,7 +2459,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/fraunces@5.3.2': {}
+  '@fontsource-variable/fraunces@6.0.3': {}
 
   '@fontsource-variable/karla@6.0.0': {}
 
